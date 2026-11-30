@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (the .dark class is set before paint by the theme script). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Two accents carry the brand idea:
+     --primary   (indigo)  → Engineering
+     --secondary (cyan)    → Business
+   Light theme is a separately tuned palette, not an inversion.
+   ========================================================================== */
+:root {
+  /* Light: warm paper base */
+  --bg: #f6f5f1;
+  --surface-1: #ffffff;
+  --surface-2: #efede7;
+  --surface-3: #e6e3db;
+  --line: #dcd8ce;
+  --line-strong: #c7c2b5;
+  --fg: #12141b;
+  --muted: #4c5262;
+  --subtle: #5f6574;
+  --primary: #4a43d4;
+  --primary-strong: #3a33bf;
+  --primary-soft: rgb(74 67 212 / 0.09);
+  --on-primary: #ffffff;
+  --secondary: #0a7480;
+  --secondary-soft: rgb(10 116 128 / 0.09);
+  --glass: rgb(255 255 255 / 0.82);
+  --grid-line: rgb(18 20 27 / 0.06);
+  --shadow-color: 30 28 20;
+  --glow-a: rgb(74 67 212 / 0.14);
+  --glow-b: rgb(10 116 128 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark: deep near-black, layered surfaces */
+  --bg: #0a0c11;
+  --surface-1: #10131a;
+  --surface-2: #151922;
+  --surface-3: #1c212d;
+  --line: #222836;
+  --line-strong: #2f3647;
+  --fg: #eceef4;
+  --muted: #a1a8b8;
+  --subtle: #8a92a6;
+  --primary: #8f8cff;
+  --primary-strong: #a5a3ff;
+  --primary-soft: rgb(143 140 255 / 0.12);
+  --on-primary: #0a0c11;
+  --secondary: #45d3df;
+  --secondary-soft: rgb(69 211 223 / 0.1);
+  --glass: rgb(16 19 26 / 0.82);
+  --grid-line: rgb(236 238 244 / 0.045);
+  --shadow-color: 0 0 0;
+  --glow-a: rgb(143 140 255 / 0.16);
+  --glow-b: rgb(69 211 223 / 0.1);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme {
+  /* Type scale (fluid display sizes) */
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.35;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  /* Radius */
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 600ms;
+
+  --animate-drift: drift 18s var(--ease-in-out-soft) infinite alternate;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+  --animate-dash: dash 9s linear infinite;
+
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(4%, -6%, 0) scale(1.08); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.35); }
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -240; }
+  }
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button, [role="button"] { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+}
+
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--line);
+}
+
+@utility card {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 0 rgb(var(--shadow-color) / 0.03), 0 12px 32px -18px rgb(var(--shadow-color) / 0.22);
+}
+
+@utility shadow-lift {
+  box-shadow: 0 1px 0 rgb(var(--shadow-color) / 0.04), 0 24px 48px -24px rgb(var(--shadow-color) / 0.35);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--primary) 10%, var(--secondary) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+}
