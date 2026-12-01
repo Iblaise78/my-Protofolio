@@ -78,7 +78,7 @@ export function ContactForm({ email }: { email: string }) {
             "aria-describedby": err ? `${id}-error` : undefined,
             required: true,
             className: cn(
-              "w-full rounded-xl border bg-surface-2 px-4 text-fg placeholder:text-subtle transition-colors duration-(--duration-fast) outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft",
+              "w-full rounded-lg border bg-surface-2 px-4 text-fg placeholder:text-subtle transition-colors duration-(--duration-fast) outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft",
               err ? "border-red-500/70" : "border-line",
             ),
           };

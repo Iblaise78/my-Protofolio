@@ -5,58 +5,53 @@
 
 /* ==========================================================================
    DESIGN TOKENS
-   Two accents carry the brand idea:
-     --primary   (indigo)  → Engineering
-     --secondary (cyan)    → Business
-   Light theme is a separately tuned palette, not an inversion.
+   Linen (60%) base, Navy (30%) text and dark areas, Amber (10%) accent.
    ========================================================================== */
 :root {
-  /* Light: warm paper base */
-  --bg: #f6f5f1;
-  --surface-1: #ffffff;
-  --surface-2: #efede7;
-  --surface-3: #e6e3db;
-  --line: #dcd8ce;
-  --line-strong: #c7c2b5;
-  --fg: #12141b;
-  --muted: #4c5262;
-  --subtle: #5f6574;
-  --primary: #4a43d4;
-  --primary-strong: #3a33bf;
-  --primary-soft: rgb(74 67 212 / 0.09);
+  /* Light (default): Linen 60% · Navy 30% · Amber 10% */
+  --bg: #f5efe4;          /* Linen */
+  --surface-1: #fbf8f2;
+  --surface-2: #ece4d5;
+  --surface-3: #e2d8c6;
+  --line: #ddd3c1;
+  --line-strong: #b9b3a8;
+  --fg: #1b2a4a;          /* Navy */
+  --muted: #3d4a66;
+  --subtle: #56617a;
+  --accent: #f2a900;      /* Amber: button fills */
+  --accent-strong: #dc9800;
+  --on-accent: #1b2a4a;   /* Navy text on amber (white is unreadable) */
+  --primary: #8f5d00;     /* Deep amber for links/text so it stays readable on Linen */
+  --primary-strong: #6f4800;
+  --primary-soft: #f6e6c2;
   --on-primary: #ffffff;
-  --secondary: #0a7480;
-  --secondary-soft: rgb(10 116 128 / 0.09);
-  --glass: rgb(255 255 255 / 0.82);
-  --grid-line: rgb(18 20 27 / 0.06);
-  --shadow-color: 30 28 20;
-  --glow-a: rgb(74 67 212 / 0.14);
-  --glow-b: rgb(10 116 128 / 0.12);
+  --secondary: #1b2a4a;
+  --secondary-soft: #ece4d5;
+  --shadow-color: 27 42 74;
   color-scheme: light;
 }
 
 .dark {
-  /* Dark: deep near-black, layered surfaces */
-  --bg: #0a0c11;
-  --surface-1: #10131a;
-  --surface-2: #151922;
-  --surface-3: #1c212d;
-  --line: #222836;
-  --line-strong: #2f3647;
-  --fg: #eceef4;
-  --muted: #a1a8b8;
-  --subtle: #8a92a6;
-  --primary: #8f8cff;
-  --primary-strong: #a5a3ff;
-  --primary-soft: rgb(143 140 255 / 0.12);
-  --on-primary: #0a0c11;
-  --secondary: #45d3df;
-  --secondary-soft: rgb(69 211 223 / 0.1);
-  --glass: rgb(16 19 26 / 0.82);
-  --grid-line: rgb(236 238 244 / 0.045);
+  /* Dark (toggle): Navy base, Linen text, Amber accent */
+  --bg: #121d35;
+  --surface-1: #1b2a4a;   /* Navy */
+  --surface-2: #213256;
+  --surface-3: #283a61;
+  --line: #2c3e66;
+  --line-strong: #43557d;
+  --fg: #f5efe4;          /* Linen */
+  --muted: #c4c3c4;
+  --subtle: #a3a7b3;
+  --accent: #f2a900;
+  --accent-strong: #ffbb1f;
+  --on-accent: #1b2a4a;
+  --primary: #f5b82e;     /* Amber reads well as text on Navy */
+  --primary-strong: #ffc94d;
+  --primary-soft: #3a3622;
+  --on-primary: #121d35;
+  --secondary: #f5efe4;
+  --secondary-soft: #213256;
   --shadow-color: 0 0 0;
-  --glow-a: rgb(143 140 255 / 0.16);
-  --glow-b: rgb(69 211 223 / 0.1);
   color-scheme: dark;
 }
 
@@ -70,6 +65,9 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
   --color-primary-soft: var(--primary-soft);
@@ -85,18 +83,16 @@
 @theme {
   /* Type scale (fluid display sizes) */
   --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.75rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: 0;
   --text-h2: clamp(1.9rem, 1.4rem + 2vw, 3rem);
   --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2--letter-spacing: 0;
   --text-h3: 1.25rem;
   --text-h3--line-height: 1.35;
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--letter-spacing: 0.14em;
 
   /* Radius */
-  --radius-card: 1.25rem;
+  --radius-card: 0.75rem;
   --radius-pill: 999px;
 
   /* Motion */
@@ -105,22 +101,6 @@
   --duration-fast: 150ms;
   --duration-base: 260ms;
   --duration-slow: 600ms;
-
-  --animate-drift: drift 18s var(--ease-in-out-soft) infinite alternate;
-  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
-  --animate-dash: dash 9s linear infinite;
-
-  @keyframes drift {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(4%, -6%, 0) scale(1.08); }
-  }
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 0.35; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.35); }
-  }
-  @keyframes dash {
-    to { stroke-dashoffset: -240; }
-  }
 }
 
 /* ==========================================================================
@@ -177,41 +157,19 @@
   @media (width >= 40rem) { padding-inline: 2rem; }
 }
 
-@utility glass {
-  background: var(--glass);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid var(--line);
-}
-
 @utility card {
   background: var(--surface-1);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  box-shadow: 0 1px 0 rgb(var(--shadow-color) / 0.03), 0 12px 32px -18px rgb(var(--shadow-color) / 0.22);
+  box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.05);
 }
 
 @utility shadow-lift {
   box-shadow: 0 1px 0 rgb(var(--shadow-color) / 0.04), 0 24px 48px -24px rgb(var(--shadow-color) / 0.35);
 }
 
-@utility bg-grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-@utility text-gradient {
-  background: linear-gradient(100deg, var(--primary) 10%, var(--secondary) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
+/* Small sub-heading inside cards. Plain sentence case, no mono or tracking. */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  letter-spacing: var(--text-eyebrow--letter-spacing);
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
 }

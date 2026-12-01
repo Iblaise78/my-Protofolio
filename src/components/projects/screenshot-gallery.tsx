@@ -70,7 +70,7 @@ export function ScreenshotGallery({ images }: { images: GalleryImage[] }) {
           return (
             <li key={img.src} className={cn((i === 0 || (i === images.length - 1 && (images.length - 1) % 2 === 1)) && "sm:col-span-2")}>
               <figure>
-                <div className={cn("relative overflow-hidden rounded-xl border border-line", "aspect-[2/1]")}>
+                <div className={cn("relative overflow-hidden rounded-lg border border-line", "aspect-[2/1]")}>
                   {img.exists ? (
                     <button
                       type="button"
@@ -90,7 +90,7 @@ export function ScreenshotGallery({ images }: { images: GalleryImage[] }) {
                         blurDataURL={img.blurDataURL}
                         className="object-cover object-top transition-transform duration-(--duration-slow) group-hover:scale-[1.02]"
                       />
-                      <span className="glass absolute right-3 bottom-3 grid size-9 place-items-center rounded-full opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <span className="absolute right-3 bottom-3 border border-line bg-surface grid size-9 place-items-center rounded-full opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                         <Maximize2 aria-hidden="true" className="size-4" />
                       </span>
                     </button>
@@ -99,7 +99,7 @@ export function ScreenshotGallery({ images }: { images: GalleryImage[] }) {
                   )}
                 </div>
                 <figcaption className="mt-2 flex items-baseline gap-2 text-xs text-subtle">
-                  <span className="shrink-0 font-mono tracking-wider uppercase">{typeLabel[img.type]}</span>
+                  <span className="shrink-0">{typeLabel[img.type]}</span>
                   {img.caption && img.caption !== typeLabel[img.type] && <span>· {img.caption}</span>}
                 </figcaption>
               </figure>
@@ -118,7 +118,7 @@ export function ScreenshotGallery({ images }: { images: GalleryImage[] }) {
           onClick={(e) => e.target === e.currentTarget && close()}
         >
           <div className="flex items-center justify-between p-4 text-white/80">
-            <p className="font-mono text-xs">
+            <p className="text-sm">
               {index + 1} / {viewable.length}
               <span className="ml-3 hidden sm:inline">{current.caption ?? current.alt}</span>
             </p>

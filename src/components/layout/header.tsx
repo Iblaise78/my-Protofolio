@@ -66,20 +66,12 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-(--duration-base)",
-        scrolled || open ? "glass border-x-0 border-t-0" : "border-b border-transparent",
+        scrolled || open ? "border-b border-line bg-bg" : "border-b border-transparent",
       )}
     >
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link href="/" className="group flex items-center gap-2.5 rounded-lg" aria-label={`${site.name}, home`}>
-          <span
-            aria-hidden="true"
-            className="grid size-9 place-items-center rounded-xl bg-[linear-gradient(135deg,var(--primary),var(--secondary))] font-display text-sm font-bold text-on-primary"
-          >
-            {site.initials}
-          </span>
-          <span className="hidden font-display text-[0.95rem] font-semibold tracking-tight sm:block">
-            Blaise <span className="text-muted">Impoze</span>
-          </span>
+          <span className="font-display text-[0.95rem] font-semibold">{site.name}</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -90,8 +82,8 @@ export function Header() {
                   href={item.href}
                   aria-current={isActive(item.href) ? "true" : undefined}
                   className={cn(
-                    "rounded-full px-3.5 py-2 text-sm transition-colors duration-(--duration-fast)",
-                    isActive(item.href) ? "bg-surface-2 text-fg" : "text-muted hover:text-fg",
+                    "rounded-md px-3 py-2 text-sm transition-colors duration-(--duration-fast)",
+                    isActive(item.href) ? "text-fg underline underline-offset-8" : "text-muted hover:text-fg",
                   )}
                 >
                   {item.label}
@@ -104,7 +96,7 @@ export function Header() {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <Link href="/#contact" className={buttonClass("primary", "md", "hidden h-10 sm:inline-flex")}>
-            Let&apos;s talk
+            Contact
           </Link>
           <button
             ref={toggleRef}
@@ -128,14 +120,13 @@ export function Header() {
       >
         <nav aria-label="Mobile" className="container-page py-6">
           <ul className="flex flex-col">
-            {navItems.map((item, i) => (
-              <li key={item.href} className="border-b border-line">
+            {navItems.map((item) => (
+              <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 py-4 font-display text-2xl font-medium text-fg"
+                  className="block py-3 font-display text-2xl font-medium text-fg"
                 >
-                  <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
                   {item.label}
                 </Link>
               </li>

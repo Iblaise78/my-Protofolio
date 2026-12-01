@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-t border-line pt-8">
-      <h2 className="eyebrow mb-4 text-primary">{title}</h2>
+    <section>
+      <h2 className="mb-3 font-display text-xl font-semibold">{title}</h2>
       {children}
     </section>
   );
@@ -52,7 +52,7 @@ function List({ items }: { items: string[] }) {
         <ul className="space-y-2.5">
           {real.map((i) => (
             <li key={i} className="flex gap-3 text-fg">
-              <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-secondary" />
+              <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-subtle" />
               {i}
             </li>
           ))}
@@ -83,9 +83,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <header className="mt-8 max-w-4xl">
           <div className="flex flex-wrap items-center gap-3">
             <StatusBadge status={project.status} />
-            <span className="font-mono text-xs tracking-wider text-subtle uppercase">{project.category.join(" · ")}</span>
+            <span className="text-sm text-subtle">{project.category.join(", ")}</span>
           </div>
-          <h1 className="mt-5 font-display text-[clamp(2rem,1.3rem+3vw,3.75rem)] leading-[1.05] font-semibold tracking-tight">{project.title}</h1>
+          <h1 className="mt-5 font-display text-[clamp(2rem,1.3rem+3vw,3.75rem)] leading-[1.1] font-semibold">{project.title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{project.summary}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {project.repoUrl && (
@@ -155,9 +155,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   <List items={project.contributions.map((c) => c.title)} />
                 </div>
               ) : project.contributions?.length ? (
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                   {project.contributions.map((c) => (
-                    <li key={c.title} className="rounded-xl border border-line bg-surface p-4">
+                    <li key={c.title}>
                       <p className="font-semibold text-fg">{c.title}</p>
                       {c.text && <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.text}</p>}
                     </li>
@@ -173,15 +173,15 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="card space-y-6 p-6">
               <div>
-                <h2 className="eyebrow text-subtle">Status</h2>
+                <h2 className="eyebrow text-muted">Status</h2>
                 <p className="mt-2 font-medium">{statusLabels[project.status]}</p>
               </div>
               <div>
-                <h2 className="eyebrow text-subtle">Technologies</h2>
+                <h2 className="eyebrow text-muted">Technologies</h2>
                 {project.technologies.length ? (
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {project.technologies.map((t) => (
-                      <li key={t}><Tag tone="primary">{t}</Tag></li>
+                      <li key={t}><Tag>{t}</Tag></li>
                     ))}
                   </ul>
                 ) : (
@@ -189,7 +189,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 )}
               </div>
               <div>
-                <h2 className="eyebrow text-subtle">Links</h2>
+                <h2 className="eyebrow text-muted">Links</h2>
                 <ul className="mt-3 space-y-2 text-sm">
                   <li>
                     {project.repoUrl ? (
@@ -215,13 +215,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </aside>
         </div>
 
-        <nav aria-label="More projects" className="mt-20 grid gap-4 border-t border-line pt-10 sm:grid-cols-2">
+        <nav aria-label="More projects" className="mt-20 grid gap-4 sm:grid-cols-2">
           <Link href={`/projects/${prev.slug}`} className="card group p-5 transition-colors hover:border-line-strong">
-            <span className="inline-flex items-center gap-2 font-mono text-xs text-subtle"><ArrowLeft aria-hidden="true" className="size-3.5" /> Previous</span>
+            <span className="inline-flex items-center gap-2 text-sm text-subtle"><ArrowLeft aria-hidden="true" className="size-3.5" /> Previous</span>
             <span className="mt-2 block font-semibold group-hover:text-primary">{prev.title}</span>
           </Link>
           <Link href={`/projects/${next.slug}`} className="card group p-5 text-right transition-colors hover:border-line-strong">
-            <span className="inline-flex items-center gap-2 font-mono text-xs text-subtle">Next <ArrowRight aria-hidden="true" className="size-3.5" /></span>
+            <span className="inline-flex items-center gap-2 text-sm text-subtle">Next <ArrowRight aria-hidden="true" className="size-3.5" /></span>
             <span className="mt-2 block font-semibold group-hover:text-primary">{next.title}</span>
           </Link>
         </nav>

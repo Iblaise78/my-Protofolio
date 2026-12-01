@@ -6,13 +6,10 @@ export const metadata: Metadata = { title: "Page not found", robots: { index: fa
 
 export default function NotFound() {
   return (
-    <section className="relative isolate flex min-h-[80dvh] items-center overflow-hidden pt-24">
-      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,black,transparent)]" />
+    <section className="flex min-h-[80dvh] items-center pt-24">
       <div className="container-page text-center">
-        <p className="font-mono text-sm text-primary">Error 404</p>
-        <h1 className="mt-4 text-display font-bold">
-          <span className="text-gradient">Lost route.</span>
-        </h1>
+        <p className="text-sm text-muted">404</p>
+        <h1 className="mt-4 text-h2 font-bold">Page not found</h1>
         <p className="mx-auto mt-6 max-w-md text-lg text-muted">
           This page doesn&apos;t exist or has moved. Try the home page or browse the projects.
         </p>

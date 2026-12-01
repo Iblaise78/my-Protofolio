@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 export function Testimonials() {
   if (testimonials.length === 0) return null;
   return (
-    <Section id="testimonials" eyebrow="Testimonials" title="What people say">
+    <Section id="testimonials" title="Testimonials">
       <ul className="grid gap-5 md:grid-cols-2">
         {testimonials.map((t, i) => (
           <li key={t.name + i}>

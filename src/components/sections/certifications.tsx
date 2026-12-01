@@ -3,7 +3,6 @@ import { Award, FileDown, ExternalLink } from "lucide-react";
 import { certifications } from "@/data/certifications";
 import { publicFileExists, resolveImage } from "@/lib/assets";
 import { Reveal } from "@/components/ui/reveal";
-import { Tag } from "@/components/ui/tag";
 
 /** Renders only certificates present in the data file; shows an "in progress" note when empty. */
 export async function CertificationList() {
@@ -11,10 +10,8 @@ export async function CertificationList() {
     return (
       <Reveal>
         <div className="card flex h-full flex-col justify-center p-6 sm:p-8">
-          <span className="grid size-12 place-items-center rounded-xl bg-secondary-soft text-secondary">
-            <Award aria-hidden="true" className="size-6" strokeWidth={1.75} />
-          </span>
-          <h3 className="mt-5 font-display text-xl font-semibold">Certifications &amp; professional development</h3>
+          <h3 className="flex items-center gap-2 font-display text-xl font-semibold">
+            <Award aria-hidden="true" className="size-5 text-muted" strokeWidth={1.75} />Certifications &amp; professional development</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             I&apos;m currently compiling my internship certificates and training records. They&apos;ll appear here soon.
           </p>
@@ -42,8 +39,8 @@ export async function CertificationList() {
               </div>
             )}
             <div className="p-5">
-              <Tag tone="secondary">{c.category}</Tag>
-              <h3 className="mt-3 font-semibold">{c.title}</h3>
+              <p className="text-sm text-subtle">{c.category}</p>
+              <h3 className="mt-1 font-semibold">{c.title}</h3>
               <p className="mt-1 text-sm text-muted">{c.issuer} · {c.date}</p>
               <div className="mt-4 flex flex-wrap gap-3 text-sm">
                 {c.hasPdf && c.pdf && (

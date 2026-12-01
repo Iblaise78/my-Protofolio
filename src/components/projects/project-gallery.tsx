@@ -36,14 +36,14 @@ export function ProjectGallery({ items, categories, limit, headingLevel }: Props
               aria-pressed={active}
               onClick={() => setFilter(f)}
               className={cn(
-                "inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-(--duration-fast)",
+                "inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm transition-colors duration-(--duration-fast)",
                 active
                   ? "border-transparent bg-fg text-bg"
                   : "border-line bg-surface text-muted hover:border-line-strong hover:text-fg",
               )}
             >
               {f}
-              <span className={cn("font-mono text-[0.7rem]", active ? "opacity-70" : "text-subtle")}>{count}</span>
+              <span className={active ? "" : "text-subtle"}>({count})</span>
             </button>
           );
         })}

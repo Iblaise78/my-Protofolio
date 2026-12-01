@@ -11,7 +11,7 @@ export const site = {
     "Business Development Officer",
     "ICT Professional",
   ],
-  brandLine: "Engineering Digital Solutions. Supporting Business Growth. Driving Innovation.",
+  brandLine: "I build web-based information systems and help organizations find and win new work.",
   intro:
     "I build database-driven applications and web-based information systems, and I work in business development. I look at every problem from both sides: how the system should work, and what the organization actually needs from it.",
   location: "Kigali, Rwanda",
@@ -52,7 +52,6 @@ export const navItems = [
 export const about = {
   lead: "I build software with a business problem in mind, and I read business problems with an engineer's eye.",
   paragraphs: [
-    "I am a Software Engineer, Full-Stack Web Developer, Business Development Officer and ICT Professional. I care about technology, innovation and business growth. Because my experience covers both software engineering and business development, I look at a problem from the technical side and the business side at once.",
     "On the engineering side, I build database-driven applications, web-based information systems and digital tools that make operations more efficient and solve real problems. I work across the stack, covering database design, authentication and role-based access, backend logic, dashboards and responsive interfaces.",
     "At Stylos Consults Co. Ltd, I work in business development. That means researching opportunities, preparing proposals and tenders, writing technical documentation and coordinating stakeholders. This work taught me how organizations decide, what a requirement really asks for, and how to communicate clearly under deadlines.",
   ],

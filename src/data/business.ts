@@ -17,11 +17,3 @@ export const businessCapabilities: BusinessCapability[] = [
   { title: "Project scheduling & operational coordination", icon: "calendar", description: "Planning timelines and coordinating tasks so submissions and deliverables land on time." },
   { title: "Organizational & business process support", icon: "workflow", description: "Supporting the internal processes that keep business operations running smoothly." },
 ];
-
-/** How the two disciplines reinforce each other. */
-export const complementPairs = [
-  { business: "ToR & requirements analysis", engineering: "System analysis & design", outcome: "Solutions scoped to what is actually needed" },
-  { business: "Proposal & technical documentation", engineering: "Clear technical documentation", outcome: "Work that others can evaluate, use and maintain" },
-  { business: "Stakeholder coordination", engineering: "User-centred interfaces & dashboards", outcome: "Systems people adopt" },
-  { business: "Process & operations support", engineering: "Database-driven information systems", outcome: "Operations that are more efficient and easier to track" },
-];

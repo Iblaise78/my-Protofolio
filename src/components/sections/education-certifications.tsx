@@ -4,7 +4,7 @@ import { CertificationList } from "./certifications";
 
 export function EducationCertifications() {
   return (
-    <Section id="education" index="06" eyebrow="Education & Certifications" title="Academic foundation">
+    <Section id="education" title="Education and certifications">
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
         <EducationList />
         <div id="certifications" className="scroll-mt-24">

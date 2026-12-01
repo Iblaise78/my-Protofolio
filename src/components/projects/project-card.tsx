@@ -11,7 +11,7 @@ export function ProjectCard({ project, cover, headingLevel = "h3" }: ProjectWith
   const shown = project.technologies.slice(0, 4);
   const extra = project.technologies.length - shown.length;
   return (
-    <article className="card group relative flex h-full flex-col overflow-hidden transition-[border-color,transform,box-shadow] duration-(--duration-base) ease-(--ease-out-expo) hover:-translate-y-1 hover:border-line-strong hover:shadow-lift">
+    <article className="card group relative flex h-full flex-col overflow-hidden transition-colors duration-(--duration-base) hover:border-line-strong">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
         {cover.exists ? (
           <Image
@@ -26,11 +26,11 @@ export function ProjectCard({ project, cover, headingLevel = "h3" }: ProjectWith
         ) : (
           <ImagePlaceholder label="Project cover" compact />
         )}
-        <StatusBadge status={project.status} className="glass absolute top-3 left-3 border-0" />
+        <StatusBadge status={project.status} className="absolute top-3 left-3" />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="font-mono text-[0.7rem] tracking-wider text-subtle uppercase">{project.category.join(" · ")}</p>
-        <Heading className="mt-2 text-[1.05rem] leading-snug font-semibold text-fg">
+        <p className="text-sm text-subtle">{project.category.join(", ")}</p>
+        <Heading className="mt-1 text-[1.05rem] leading-snug font-semibold text-fg group-hover:text-primary">
           <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
             {project.title}
           </Link>
@@ -55,7 +55,7 @@ export function ProjectCard({ project, cover, headingLevel = "h3" }: ProjectWith
               </li>
             )}
           </ul>
-          <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-subtle transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+          <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-subtle group-hover:text-primary" />
         </div>
       </div>
       {/* Visible focus ring for the stretched link */}

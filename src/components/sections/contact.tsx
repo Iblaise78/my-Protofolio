@@ -17,20 +17,18 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      index="10"
-      eyebrow="Contact"
-      title={<>Let&apos;s build something <span className="text-gradient">useful</span></>}
+      title="Get in touch"
       description="Whether it's a role, a project or a partnership, I'd like to hear about it. I usually reply by email."
     >
       <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
-          <ul className="card divide-y divide-line">
+          <ul className="card py-2">
             {channels.map((c) => {
               const inner = (
                 <>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-primary">{c.icon}</span>
+                  <span className="shrink-0 text-muted">{c.icon}</span>
                   <span className="min-w-0">
-                    <span className="block font-mono text-[0.7rem] tracking-wider text-subtle uppercase">{c.label}</span>
+                    <span className="block text-sm text-subtle">{c.label}</span>
                     <span className="block truncate text-fg">{c.value}</span>
                   </span>
                 </>
@@ -41,13 +39,13 @@ export function Contact() {
                     <a
                       href={c.href}
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="flex items-center gap-4 px-5 py-4 transition-colors first:rounded-t-(--radius-card) hover:bg-surface-2"
+                      className="flex items-center gap-4 px-5 py-3 transition-colors hover:bg-surface-2"
                     >
                       {inner}
                       {c.external && <span className="sr-only">(opens in a new tab)</span>}
                     </a>
                   ) : (
-                    <div className="flex items-center gap-4 px-5 py-4">{inner}</div>
+                    <div className="flex items-center gap-4 px-5 py-3">{inner}</div>
                   )}
                 </li>
               );

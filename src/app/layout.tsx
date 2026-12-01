@@ -39,8 +39,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0c11" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#121d35" },
+    { media: "(prefers-color-scheme: light)", color: "#f5efe4" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -64,7 +64,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`dark ${sora.variable} ${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sora.variable} ${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <ThemeScript />
         <noscript>
@@ -75,7 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="fixed top-3 left-3 z-[200] -translate-y-20 rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-transform focus:translate-y-0"
+          className="fixed top-3 left-3 z-[200] -translate-y-20 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
